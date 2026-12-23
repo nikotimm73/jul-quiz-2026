@@ -69,6 +69,10 @@
   .tile .ltr{flex:0 0 36px; height:36px; border-radius:8px; background:var(--accent); color:#fff; display:flex;
              align-items:center; justify-content:center; font-weight:bold}
   .tile .ttl{flex:1 1 auto; min-width:0; font-weight:bold; font-size:18px; line-height:1.2}
+  .tile .pst{position:relative; flex:0 0 60px; height:88px}
+  .tile .pst img{width:60px; height:88px; object-fit:cover; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,.25); pointer-events:none}
+  .tile .pst i{position:absolute; left:-6px; top:-6px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+             font-style:normal; font-weight:bold; font-size:15px; display:flex; align-items:center; justify-content:center; border:2px solid #fff}
   .tile .arrows{display:flex; flex-direction:column; gap:4px}
   .tile .arrows button{width:38px; height:28px; border:1px solid var(--line); border-radius:7px; background:#f7f2ea; font-size:13px; color:var(--ink)}
   .tile .arrows button:disabled{opacity:.3}
@@ -224,11 +228,12 @@
     var box=document.getElementById("films"); if(!box) return;
     box.innerHTML=filmOrder().map(function(L,i){
       return '<div class="tile" data-letter="'+L+'"><span class="pos">'+ORD[i]+'</span><span class="handle" aria-hidden="true">☰</span>'+
-        '<span class="ltr">'+L+'</span><span class="ttl">'+esc(filmTitle(L))+'</span>'+
+        (posterMode?'<span class="pst"><img src="posters/'+L+'.jpg" alt="" draggable="false"><i>'+L+'</i></span>':'<span class="ltr">'+L+'</span>')+'<span class="ttl">'+esc(filmTitle(L))+'</span>'+
         '<span class="arrows"><button data-mv="-1" data-i="'+i+'" aria-label="Move up"'+(i===0?' disabled':'')+'>▲</button>'+
         '<button data-mv="1" data-i="'+i+'" aria-label="Move down"'+(i===9?' disabled':'')+'>▼</button></span></div>';}).join("");
   }
-  var drag=null;
+  var drag=null, posterMode=false;
+  (function(){ var probe=new Image(); probe.onload=function(){ posterMode=true; fillFilms(); }; probe.src="posters/A.jpg"; })();
   document.addEventListener("pointerdown",function(e){
     var tile=e.target.closest&&e.target.closest(".tile"); if(!tile||e.target.closest("button")||s.locked) return;
     drag={el:tile,id:e.pointerId}; try{tile.setPointerCapture(e.pointerId);}catch(x){} tile.classList.add("dragging"); e.preventDefault();
