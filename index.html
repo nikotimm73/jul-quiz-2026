@@ -4,357 +4,291 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C00000">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <title>Ja, du tänker såååå Jul Quiz · Answer sheet</title>
 <style>
   :root{
     --red:#C00000; --red-dark:#8f0000; --cream:#F4D9A6; --paper:#FFFBF3;
-    --ink:#202124; --muted:#6b6b6b; --line:#e6ddd0;
-    --blue:#0058A3; --green:#0B7A3E; --navy:#002060; --orange:#D9480F; --purple:#8E00C2;
-    --ok:#1e8e3e; --gold:#FFDB00;
+    --ink:#202124; --muted:#6b6b6b; --line:#e6ddd0; --ok:#1e8e3e; --gold:#FFDB00;
     --g1:#C00000; --g2:#0058A3; --g3:#B8860B; --g4:#8E00C2;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:64px}
-  body{margin:0; background:var(--red); color:var(--ink);
-       font:17px/1.4 Georgia, "Times New Roman", serif; -webkit-text-size-adjust:100%}
-  header{color:#fff; padding:22px 18px 14px; text-align:center}
-  header .kicker{color:var(--cream); font-size:12px; letter-spacing:.08em; font-weight:bold}
-  header h1{margin:6px 0 2px; font-size:28px; font-style:italic; font-weight:normal; line-height:1.15}
-  header .sub{color:var(--cream); font-weight:bold; font-size:18px}
-  nav{position:sticky; top:0; z-index:10; background:var(--red-dark); display:flex; overflow-x:auto;
-      gap:6px; padding:8px 10px; -webkit-overflow-scrolling:touch}
-  nav a{flex:0 0 auto; color:#fff; text-decoration:none; font-size:14px; padding:6px 11px;
-        border-radius:999px; background:rgba(255,255,255,.14)}
-  main{max-width:640px; margin:0 auto; padding:12px 12px 120px}
-  section{background:var(--paper); border-radius:14px; margin:14px 0; padding:16px 14px 10px;
-          box-shadow:0 2px 10px rgba(0,0,0,.18)}
-  h2{margin:0 0 4px; font-size:21px}
-  .hint{color:var(--muted); font-size:14px; font-style:italic; margin:0 0 10px}
-  label.field{display:block; font-weight:bold; margin:10px 0 4px}
-  input[type=text], input[type=number], select{width:100%; font:inherit; font-size:17px; padding:11px 12px;
-         border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink)}
+  html,body{height:100%}
+  body{margin:0; background:var(--red); color:var(--ink); font:17px/1.4 Georgia,"Times New Roman",serif;
+       -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
+  button{font-family:inherit}
+  .top{position:sticky; top:0; z-index:10; background:var(--red-dark); color:#fff; padding:10px 14px 8px}
+  .top .t{display:flex; justify-content:space-between; font-size:13px; color:var(--cream)}
+  .bar{height:6px; background:rgba(255,255,255,.2); border-radius:3px; margin-top:6px; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; background:var(--gold); transition:width .3s}
+  main{max-width:560px; margin:0 auto; padding:14px 14px 120px}
+  .card{background:var(--paper); border-radius:18px; padding:20px 18px 16px; box-shadow:0 4px 18px rgba(0,0,0,.25);
+        animation:pop .25s ease}
+  @keyframes pop{from{opacity:0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:none}}
+  .card + .card{margin-top:14px}
+  .round{font-size:13px; font-weight:bold; letter-spacing:.06em; text-transform:uppercase; color:var(--red)}
+  .qnum{font-size:15px; color:var(--muted); margin-top:2px}
+  h2{margin:4px 0 8px; font-size:24px; line-height:1.2}
+  .big-word{font-size:34px; font-weight:bold; letter-spacing:.03em; margin:14px 0 18px; text-align:center}
+  .hint{color:var(--muted); font-size:15px; font-style:italic; margin:0 0 12px}
+  input[type=text], input[type=number], select{width:100%; font:inherit; font-size:18px; padding:13px 14px;
+         border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink)}
   input:focus, select:focus{outline:none; border-color:var(--red)}
-  .row{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line)}
-  .row:first-of-type{border-top:none}
-  .num{flex:0 0 38px; color:var(--muted); font-size:14px}
-  .label{flex:1 1 auto; font-weight:bold; min-width:0}
-  .label small{display:block; font-weight:normal; color:var(--muted); font-size:13px}
-  .opts{display:flex; gap:6px; flex:0 0 auto}
-  .opt{min-width:46px; height:44px; border:1.5px solid var(--line); border-radius:10px; background:#fff;
-       font:bold 17px Georgia, serif; color:var(--ink); padding:0 10px; cursor:pointer}
-  .opt.on{background:var(--ink); color:#fff; border-color:var(--ink)}
-  .r4 .row{flex-wrap:wrap}
-  .r4 .opts{width:100%; padding-left:48px}
-  .r4 .opt{flex:1 1 0; font-size:14px; height:auto; min-height:44px; padding:6px}
-  .r4 .opt b{display:block; font-size:16px}
+  label.field{display:block; font-weight:bold; margin:14px 0 6px}
+  .choices{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+  .choice{display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:10px 14px; text-align:left;
+          border:2px solid var(--line); border-radius:14px; background:#fff; font-size:18px; color:var(--ink); cursor:pointer}
+  .choice b{flex:0 0 36px; height:36px; border-radius:50%; background:#f1eadf; display:flex; align-items:center;
+            justify-content:center; font-size:17px}
+  .choice.on{border-color:var(--ink); background:var(--ink); color:#fff}
+  .choice.on b{background:var(--gold); color:var(--ink)}
+  .row{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .row .label{flex:1 1 auto; font-weight:bold; min-width:0}
+  .num{flex:0 0 40px; color:var(--muted); font-size:14px}
   .grp{display:flex; gap:5px}
   .grp button{width:38px; height:38px; border-radius:50%; border:2px solid var(--line); background:#fff;
-              font:bold 15px Georgia,serif; color:var(--ink); cursor:pointer}
+              font-weight:bold; font-size:15px; color:var(--ink); cursor:pointer}
   .grp button.on{color:#fff}
-  .grp button.on.g1{background:var(--g1); border-color:var(--g1)}
-  .grp button.on.g2{background:var(--g2); border-color:var(--g2)}
-  .grp button.on.g3{background:var(--g3); border-color:var(--g3)}
-  .grp button.on.g4{background:var(--g4); border-color:var(--g4)}
-  .groups{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 6px}
-  .gbox{border-radius:10px; padding:8px 10px; color:#fff; font-size:14px; min-height:64px}
+  .grp .on.g1{background:var(--g1); border-color:var(--g1)} .grp .on.g2{background:var(--g2); border-color:var(--g2)}
+  .grp .on.g3{background:var(--g3); border-color:var(--g3)} .grp .on.g4{background:var(--g4); border-color:var(--g4)}
+  .groups{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 4px}
+  .gbox{border-radius:12px; padding:8px 10px; color:#fff; font-size:14px; min-height:70px}
   .gbox b{display:block; font-size:13px; opacity:.9}
   .gbox.full{outline:3px solid var(--gold)}
-  .gbox input{margin-top:6px; font-size:14px; padding:7px 8px; border:none}
-  .warn{color:var(--red); font-size:13px; font-weight:bold}
-  .films{font-size:13px; color:var(--muted); columns:2; margin:0 0 8px; padding-left:18px}
+  .gbox input{margin-top:6px; font-size:14px; padding:7px 8px; border:none; border-radius:8px}
+  .films{font-size:14px; color:var(--muted); margin:0 0 8px; padding-left:18px; columns:2; column-gap:14px}
   select.dup{border-color:var(--red); background:#fff0f0}
-  .chk{display:none; flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:2px solid var(--line);
-       background:#fff; font-size:22px; color:#bbb; cursor:pointer}
-  .chk.on{background:var(--ok); border-color:var(--ok); color:#fff}
-  body.locked .chk{display:inline-block}
-  body.locked .opt:not(.on), body.locked .grp button:not(.on){opacity:.35}
-  body.locked .answer-only{pointer-events:none}
-  .score{display:none; margin:8px 0 2px; padding:8px 10px; background:#f4ecdf; border-radius:8px; font-weight:bold}
-  body.locked .score{display:block}
-  .checker-only{display:none !important}
-  body.locked .checker-only{display:flex !important}
-  .pill{display:inline-block; background:var(--gold); color:var(--ink); border-radius:6px; padding:1px 7px; font-size:13px; margin-left:6px}
-  #check h2{color:var(--green)}
-  .totals .row{font-size:16px}
-  .totals .val{font-weight:bold; min-width:70px; text-align:right}
-  .grand{font-size:22px !important}
-  .big{display:block; width:100%; border:none; border-radius:12px; padding:15px; margin:10px 0;
-       font:bold 18px Georgia,serif; color:#fff; background:var(--green); cursor:pointer}
+  .warn{color:var(--red); font-size:14px; font-weight:bold; min-height:18px}
+  .start{text-align:center; color:#fff; padding-top:8px}
+  .start .kicker{color:var(--cream); font-size:12px; letter-spacing:.08em; font-weight:bold}
+  .start h1{font-size:34px; font-style:italic; font-weight:normal; margin:10px 0 0; line-height:1.1}
+  .start .sub{color:var(--cream); font-weight:bold; font-size:22px; margin:4px 0 14px}
+  .start img{width:100%; height:auto; border-radius:6px; display:block; margin:0 auto 10px;
+             animation:tilt 1s ease}
+  @keyframes tilt{from{opacity:0; transform:rotate(-6deg) scale(.9)} to{opacity:1; transform:none}}
+  .start p{color:var(--cream); font-size:15px; margin:6px 0}
+  .nav{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; gap:10px;
+       padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:var(--red-dark);
+       box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+  .nav button{flex:1; border:none; border-radius:14px; padding:15px 10px; font-size:18px; font-weight:bold; cursor:pointer}
+  .nav .back{flex:0 0 32%; background:rgba(255,255,255,.15); color:#fff}
+  .nav .next{background:var(--gold); color:var(--ink)}
+  .nav .next.green{background:#22a04b; color:#fff}
+  .big{display:block; width:100%; border:none; border-radius:14px; padding:16px; margin:12px 0 4px;
+       font-size:18px; font-weight:bold; color:#fff; background:#22a04b; cursor:pointer}
   .big.secondary{background:#fff; color:var(--ink); border:1.5px solid var(--line)}
-  .big.danger{background:#fff; color:var(--red); border:1.5px solid var(--red); font-size:15px}
-  .banner{display:none; position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--green); color:#fff;
-          padding:12px 16px calc(12px + env(safe-area-inset-bottom)); text-align:center; font-weight:bold;
-          box-shadow:0 -2px 10px rgba(0,0,0,.25)}
-  body.locked .banner{display:block}
-  .saved{position:fixed; right:12px; bottom:12px; background:rgba(0,0,0,.7); color:#fff; font-size:13px;
-         padding:5px 10px; border-radius:999px; opacity:0; transition:opacity .3s; z-index:30}
+  .big.danger{background:transparent; color:var(--red); border:1.5px solid var(--red); font-size:15px}
+  .pill{display:inline-block; background:var(--gold); color:var(--ink); border-radius:6px; padding:1px 7px; font-size:13px}
+  .summary .row span:last-child{font-weight:bold}
+  /* checking mode */
+  .chk{flex:0 0 46px; height:46px; border-radius:50%; border:2px solid var(--line); background:#fff;
+       font-size:22px; color:#bbb; cursor:pointer}
+  .chk.on{background:var(--ok); border-color:var(--ok); color:#fff}
+  .ans{font-weight:bold}
+  .ans.none{color:#aaa; font-weight:normal; font-style:italic}
+  .score{margin-top:8px; padding:8px 10px; background:#f4ecdf; border-radius:8px; font-weight:bold}
+  .grand{font-size:22px}
+  .lockbar{position:fixed; left:0; right:0; bottom:0; z-index:20; background:#1e7a3e; color:#fff; text-align:center;
+           font-weight:bold; padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .saved{position:fixed; right:12px; top:56px; background:rgba(0,0,0,.65); color:#fff; font-size:13px;
+         padding:4px 10px; border-radius:999px; opacity:0; transition:opacity .3s; z-index:30}
   .saved.show{opacity:1}
-  body.locked .saved{bottom:64px}
-  footer{color:var(--cream); text-align:center; font-size:13px; padding:10px 0 30px}
 </style>
 </head>
 <body>
-<header>
-  <div class="kicker">JUL 2026 · HELA TJOCKA SLÄKTEN EDITION</div>
-  <h1>”Ja, du tänker såååå”</h1>
-  <div class="sub">Jul Quiz · Answer sheet 🎄</div>
-</header>
-
-<nav>
-  <a href="#team">Team</a><a href="#r1">1 IKEA</a><a href="#r2">2 Mix &amp; Match</a>
-  <a href="#r3">3 Popcorn</a><a href="#r4">4 Hej &amp; Moin!</a><a href="#tie">Tiebreaker</a><a href="#check">Check ✓</a>
-</nav>
-
-<main>
-  <section id="team">
-    <h2>Your team</h2>
-    <p class="hint">No googling, no spying, always a drink in front of you!</p>
-    <label class="field" for="team-name">Team name</label>
-    <input type="text" id="team-name" class="answer-only" data-key="team" placeholder="Something legendary…" autocomplete="off">
-    <label class="field" for="coolest">Coolest OTHER team name</label>
-    <input type="text" id="coolest" class="answer-only" data-key="coolest" placeholder="Not your own!" autocomplete="off">
-    <div class="row checker-only" style="border:none;padding-top:10px">
-      <span class="label" style="font-weight:normal">Bonus point: this team was named the most</span>
-      <button class="chk" data-chk="bonus" aria-label="Bonus point">✓</button>
-    </div>
-  </section>
-
-  <section id="r1">
-    <h2>Round 1 · IKEA or IDEA? <span class="pill">max. 10</span></h2>
-    <p class="hint">A = real IKEA product · B = not at IKEA (just a real place)</p>
-    <div id="r1-list"></div>
-    <div class="score" id="r1-score"></div>
-  </section>
-
-  <section id="r2">
-    <h2>Round 2 · Mix &amp; Match <span class="pill">max. 5</span></h2>
-    <p class="hint">6 minutes! Put every word into one of 4 groups (tap 1, 2, 3 or 4). 1 point per correct group, +1 bonus if all 4 are right. Naming the category is just for fun.</p>
-    <div id="wall-list"></div>
-    <div class="groups" id="groups"></div>
-    <div class="score" id="r2-score"></div>
-  </section>
-
-  <section id="r3">
-    <h2>Round 3 · Popcorn Panic <span class="pill">max. 11</span></h2>
-    <p class="hint">Put the 10 films in order of release: oldest first. 1 point per film in the right spot, +1 bonus for the perfect order.</p>
-    <ul class="films" id="film-key"></ul>
-    <div id="film-list"></div>
-    <div class="warn" id="film-warn"></div>
-    <div class="score" id="r3-score"></div>
-  </section>
-
-  <section id="r4" class="r4">
-    <h2>Round 4 · Hej &amp; Moin! <span class="pill">max. 5</span></h2>
-    <p class="hint">Tap one answer per question.</p>
-    <div id="r4-list"></div>
-    <div class="score" id="r4-score"></div>
-  </section>
-
-  <section id="tie">
-    <h2>Tiebreaker</h2>
-    <p class="hint">Only needed if it's a tie. Closest guess wins!</p>
-    <label class="field" for="tb1">How many islands are there in Lake Vänern? <small style="font-weight:normal;color:var(--muted)">(every tiny rock and skerry counts)</small></label>
-    <input type="number" inputmode="numeric" id="tb1" class="answer-only" data-key="tb1" placeholder="Your guess">
-    <label class="field" for="tb2">Still a tie? How many times has Sweden won the Eurovision Song Contest?</label>
-    <input type="number" inputmode="numeric" id="tb2" class="answer-only" data-key="tb2" placeholder="Your guess">
-  </section>
-
-  <section id="check">
-    <h2>Check ✓</h2>
-    <p class="hint" id="check-hint">When the host says "It's time to face the truth": tap the green button and hand this phone to another team.</p>
-    <button class="big" id="lock-btn">Hand over for checking 🔒</button>
-    <div id="checker-area" style="display:none">
-      <label class="field" for="checked-by">Checked by team</label>
-      <input type="text" id="checked-by" data-key="checkedBy" placeholder="Your team name, checkers">
-      <p class="hint" style="margin-top:10px">Checkers: tap ✓ next to every correct answer while the solutions are shown. The points add up by themselves.</p>
-      <div class="totals" id="totals"></div>
-      <button class="big secondary" id="unlock-btn">Unlock answers (answering team only)</button>
-    </div>
-    <button class="big danger" id="reset-btn">Clear everything and start a new sheet</button>
-  </section>
-  <footer>Your answers are saved on this phone only.<br>Winners get eternal glory. Losers do the dishes.</footer>
-</main>
-
-<div class="banner">🔒 Checking mode · tap ✓ for every correct answer</div>
+<div class="top" id="top" hidden>
+  <div class="t"><span id="where">Round 1</span><span id="count"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+<main id="app"></main>
+<div class="nav" id="nav" hidden>
+  <button class="back" id="back">‹ Back</button>
+  <button class="next" id="next">Next ›</button>
+</div>
+<div class="lockbar" id="lockbar" hidden>🔒 Checking mode · tap ✓ for every correct answer</div>
 <div class="saved" id="saved">Saved ✓</div>
 
 <script>
 (function(){
-  var KEY = "julquiz2026-sheet";
-  var R1 = ["KALLAX","BASTUTRÄSK","ÄLMHULT","FRAKTA","BOLMEN","TORSÖ","TORSBY","LANDSKRONA","HJO","KLIPPAN"];
-  var WALL = ["ABBA","Julmust","Finspång","Södertälje Kings","ALBA Berlin","Arctic Monkeys","Glögg","Göteborg",
-              "Kalle Anka","Hamburg Towers","KISS","Mariestad","Hamburg","Frank Ocean","Norrköping Dolphins","Julskinka"];
-  var FILMS = [["A","Dune"],["B","Home Alone"],["C","James Bond: Goldfinger"],["D","Ocean's Eleven"],["E","Dirty Dancing"],
-               ["F","Jumanji: Welcome to the Jungle"],["G","Star Wars: A New Hope"],["H","Men in Black"],
-               ["I","The Sound of Music"],["J","Spider-Man: Brand New Day"]];
-  var R4 = [
-    ["Christmas trees", "How many do Swedes buy per year?", ["1.5 million","3 million","4.2 million"]],
-    ["Kalle Anka", "Swedes watching at 3 pm on Christmas Eve", ["about 3 million","1.5 million","500,000"]],
-    ["Julmust", "Coca-Cola loses up to … of its December sales", ["25 %","50 %","10 %"]],
-    ["Lake Vänern", "How many times would Hamburg fit in?", ["2 ×","4 ×","7 ×"]],
-    ["Finspång", "For 300 years famous all over Europe for making…", ["Cannons","Glass","Clocks"]]
-  ];
-  var ORD = ["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
+  var KEY="julquiz2026-cards";
+  var R1=["KALLAX","BASTUTRÄSK","ÄLMHULT","FRAKTA","BOLMEN","TORSÖ","TORSBY","LANDSKRONA","HJO","KLIPPAN"];
+  var WALL=["ABBA","Julmust","Finspång","Södertälje Kings","ALBA Berlin","Arctic Monkeys","Glögg","Göteborg",
+            "Kalle Anka","Hamburg Towers","KISS","Mariestad","Hamburg","Frank Ocean","Norrköping Dolphins","Julskinka"];
+  var FILMS=[["A","Dune"],["B","Home Alone"],["C","James Bond: Goldfinger"],["D","Ocean's Eleven"],["E","Dirty Dancing"],
+             ["F","Jumanji: Welcome to the Jungle"],["G","Star Wars: A New Hope"],["H","Men in Black"],
+             ["I","The Sound of Music"],["J","Spider-Man: Brand New Day"]];
+  var R4=[["Germans buy about 24 million real Christmas trees every year. How many do Swedes buy?",["1.5 million","3 million","4.2 million"]],
+          ["At 3 pm on Christmas Eve, how many Swedes watch Kalle Anka (Donald Duck)?",["about 3 million","1.5 million","500,000"]],
+          ["In December, Coca-Cola loses up to how much of its Swedish sales to julmust?",["25 %","50 %","10 %"]],
+          ["How many times would Hamburg fit into Lake Vänern?",["2 ×","4 ×","7 ×"]],
+          ["For more than 300 years, Finspång was famous all over Europe for making…",["Cannons","Glass","Clocks"]]];
+  var ORD=["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
 
-  var s = load();
-  function blank(){ return {team:"",coolest:"",r1:{},wall:{},wallNames:["","","",""],film:["","","","","","","","","",""],
-    r4:{},tb1:"",tb2:"",checkedBy:"",locked:false,
-    chk:{bonus:false,r1:[],wall:[false,false,false,false],film:[],r4:[]}}; }
-  function load(){
-    try{ var v = JSON.parse(localStorage.getItem(KEY)); if(v && v.chk) return v; }catch(e){}
-    return blank();
+  // the deck of cards
+  var CARDS=[{t:"start"},{t:"team"},{t:"coolest"},{t:"intro",r:1}];
+  R1.forEach(function(w,i){CARDS.push({t:"r1",i:i});});
+  CARDS.push({t:"intro",r:2},{t:"wall"},{t:"intro",r:3},{t:"film"},{t:"intro",r:4});
+  R4.forEach(function(q,i){CARDS.push({t:"r4",i:i});});
+  CARDS.push({t:"tie"},{t:"done"});
+  var ROUNDNAME={1:"Round 1 · IKEA or IDEA?",2:"Round 2 · Mix & Match",3:"Round 3 · Popcorn Panic",4:"Round 4 · Hej & Moin!"};
+
+  function blank(){return {pos:0,team:"",coolest:"",r1:{},wall:{},wallNames:["","","",""],film:["","","","","","","","","",""],
+    r4:{},tb1:"",tb2:"",checkedBy:"",locked:false,chk:{bonus:false,r1:[],wall:[],film:[],r4:[]}};}
+  var s; try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!s||!s.chk) s=blank();
+  var tmr; function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+    var el=document.getElementById("saved"); el.classList.add("show"); clearTimeout(tmr); tmr=setTimeout(function(){el.classList.remove("show");},800);}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var app=document.getElementById("app");
+
+  function roundOf(c){ if(c.t==="r1") return 1; if(c.t==="wall") return 2; if(c.t==="film") return 3; if(c.t==="r4") return 4; if(c.t==="intro") return c.r; return 0; }
+  function labelOf(c){ var r=roundOf(c); if(r) return ROUNDNAME[r]; if(c.t==="tie") return "Tiebreaker"; if(c.t==="done") return "All done!"; return "Your team"; }
+
+  function cardHTML(c){
+    switch(c.t){
+      case "start": return '<div class="start"><div class="kicker">JUL 2026 · HELA TJOCKA SLÄKTEN EDITION</div>'+
+        '<h1>”Ja, du tänker såååå”</h1><div class="sub">Jul Quiz 🎄</div>'+
+        '<img src="assets/family.jpg" alt="Our family, one dog, zero chance of a fair game">'+
+        '<p>This phone is your answer sheet. One phone per team!</p>'+
+        '<p><i>Winners get eternal glory. Losers do the dishes.</i></p></div>';
+      case "team": return '<div class="card"><div class="round">First challenge</div><h2>Give your team a legendary name! 😎</h2>'+
+        '<input type="text" data-key="team" placeholder="Something legendary…" autocomplete="off" maxlength="40">'+
+        '<p class="hint" style="margin-top:10px">Boring names will be judged.</p></div>';
+      case "coolest": return '<div class="card"><div class="round">Bonus point</div><h2>Which OTHER team has the coolest name?</h2>'+
+        '<p class="hint">Wait until all team names have been read out. Your own team doesn’t count! The team named most often gets 1 bonus point.</p>'+
+        '<input type="text" data-key="coolest" placeholder="The coolest other team…" autocomplete="off" maxlength="40"></div>';
+      case "intro":
+        var txt={1:["IKEA or IDEA? 🛋️","10 words, all of them real. Which ones can you actually buy at IKEA?","1 point each · max. 10"],
+                 2:["Mix & Match 🧩","16 words, 4 hidden categories. Sort them into 4 groups of 4. You have 6 minutes!","1 point per group · +1 bonus if all 4 are right · max. 5"],
+                 3:["Popcorn Panic 🍿","10 films. Put them in order of release, oldest first!","1 point per film in the right spot · +1 bonus for the perfect order · max. 11"],
+                 4:["Hej & Moin! 🤓","5 questions about us: Hamburg meets Göteborg, Mariestad & Finspång.","1 point each · max. 5"]}[c.r];
+        return '<div class="card" style="text-align:center"><div class="round">Ready for round '+c.r+'…</div><h2 style="font-size:30px;margin:14px 0">'+esc(txt[0])+'</h2>'+
+          '<p>'+esc(txt[1])+'</p><p><span class="pill">'+esc(txt[2])+'</span></p><p class="hint">Tap “Next” when the host shows the first question.</p></div>';
+      case "r1": var v=s.r1[c.i]||"";
+        return '<div class="card"><div class="round">IKEA or IDEA?</div><div class="qnum">Question #'+(c.i+1)+'</div>'+
+          '<div class="big-word">'+esc(R1[c.i])+'</div><div class="choices">'+
+          [["A","Real IKEA product"],["B","Not at IKEA"]].map(function(o){return '<button class="choice'+(v===o[0]?' on':'')+'" data-r1="'+c.i+'" data-v="'+o[0]+'"><b>'+o[0]+'</b>'+o[1]+'</button>';}).join("")+'</div></div>';
+      case "wall": return '<div class="card"><div class="round">Mix & Match · #11</div><h2>Hamburg meets Sweden</h2>'+
+          '<p class="hint">6 minutes! Tap 1, 2, 3 or 4 to put every word into a group. Naming the category is just for fun.</p><div id="wall"></div><div class="groups" id="groups"></div></div>';
+      case "film": return '<div class="card"><div class="round">Popcorn Panic · #12</div><h2>Oldest first!</h2>'+
+          '<ul class="films">'+FILMS.map(function(f){return '<li><b>'+f[0]+'</b> '+esc(f[1])+'</li>';}).join("")+'</ul><div id="films"></div><div class="warn" id="fwarn"></div></div>';
+      case "r4": var w=s.r4[c.i]||"";
+        return '<div class="card"><div class="round">Hej & Moin!</div><div class="qnum">Question #'+(13+c.i)+'</div><h2>'+esc(R4[c.i][0])+'</h2><div class="choices">'+
+          ["A","B","C"].map(function(L,k){return '<button class="choice'+(w===L?' on':'')+'" data-r4="'+c.i+'" data-v="'+L+'"><b>'+L+'</b>'+esc(R4[c.i][1][k])+'</button>';}).join("")+'</div></div>';
+      case "tie": return '<div class="card"><div class="round">Tiebreaker</div><h2>Only if it’s a tie… 🎯</h2>'+
+          '<p class="hint">Fill these in now anyway. Closest guess wins!</p>'+
+          '<label class="field">How many islands are there in Lake Vänern?</label><p class="hint" style="margin:-2px 0 6px">Every tiny rock and skerry counts.</p>'+
+          '<input type="number" inputmode="numeric" data-key="tb1" placeholder="Your guess">'+
+          '<label class="field">Still a tie? How many times has Sweden won the Eurovision Song Contest?</label>'+
+          '<input type="number" inputmode="numeric" data-key="tb2" placeholder="Your guess"></div>';
+      case "done": return '<div class="card" style="text-align:center"><div class="round">All done! 🎉</div><h2>Pens down, phones up!</h2>'+
+          '<p>Team <b>'+esc(s.team||"?")+'</b>, your answers are saved on this phone.</p>'+
+          '<p class="hint">When the host says “It’s time to face the truth”, tap the green button and give this phone to another team.</p>'+
+          '<button class="big" id="lock">Hand over for checking 🔒</button>'+
+          '<button class="big danger" id="reset">Clear everything and start a new sheet</button></div>';
+    }
+    return "";
   }
-  var tmr;
-  function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
-    var el=document.getElementById("saved"); el.classList.add("show");
-    clearTimeout(tmr); tmr=setTimeout(function(){el.classList.remove("show");},900);
+
+  function fillWall(){
+    var box=document.getElementById("wall"); if(!box) return;
+    box.innerHTML=WALL.map(function(w){return '<div class="row"><span class="label">'+esc(w)+'</span><span class="grp">'+
+      [1,2,3,4].map(function(n){return '<button class="g'+n+(s.wall[w]===n?' on':'')+'" data-word="'+esc(w)+'" data-g="'+n+'">'+n+'</button>';}).join("")+'</span></div>';}).join("");
+    var gs=document.getElementById("groups"), h="";
+    for(var g=1;g<=4;g++){var ws=WALL.filter(function(w){return s.wall[w]===g;});
+      h+='<div class="gbox'+(ws.length===4?' full':'')+'" style="background:var(--g'+g+')"><b>Group '+g+' · '+ws.length+'/4</b>'+(ws.map(esc).join(", ")||"…")+
+         '<input type="text" data-gname="'+(g-1)+'" placeholder="Category (for fun)" value="'+esc(s.wallNames[g-1])+'"></div>';}
+    gs.innerHTML=h;
   }
-  function h(tag, attrs, html){ var e=document.createElement(tag); for(var k in (attrs||{})) e.setAttribute(k, attrs[k]); if(html!=null) e.innerHTML=html; return e; }
-  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function chkBtn(path, idx){
-    var b=h("button",{"class":"chk","aria-label":"Correct"},"✓");
-    b.dataset.path=path; b.dataset.idx=idx; return b;
+  function fillFilms(){
+    var box=document.getElementById("films"); if(!box) return;
+    var used={}; s.film.forEach(function(v){if(v) used[v]=(used[v]||0)+1;}); var dup=false;
+    box.innerHTML=ORD.map(function(o,i){var v=s.film[i]||""; var d=v&&used[v]>1; if(d) dup=true;
+      return '<div class="row"><span class="num">'+o+'</span><span class="label"><select data-film="'+i+'" class="'+(d?'dup':'')+'"><option value="">Choose a film…</option>'+
+        FILMS.map(function(f){return '<option value="'+f[0]+'"'+(v===f[0]?' selected':'')+'>'+f[0]+' · '+esc(f[1])+'</option>';}).join("")+'</select></span></div>';}).join("");
+    document.getElementById("fwarn").textContent=dup?"A film is used twice!":"";
   }
 
-  // Round 1
-  var r1 = document.getElementById("r1-list");
-  R1.forEach(function(w,i){
-    var row=h("div",{"class":"row"});
-    row.appendChild(h("span",{"class":"num"},"#"+(i+1)));
-    row.appendChild(h("span",{"class":"label"},esc(w)));
-    var o=h("span",{"class":"opts answer-only"});
-    ["A","B"].forEach(function(L){ var b=h("button",{"class":"opt"},L); b.dataset.r1=i; b.dataset.v=L; o.appendChild(b); });
-    row.appendChild(o); row.appendChild(chkBtn("r1",i)); r1.appendChild(row);
-  });
+  // ---------- answer mode: one card at a time ----------
+  function renderCard(){
+    var c=CARDS[s.pos]; var start=c.t==="start";
+    document.getElementById("top").hidden=start; document.getElementById("lockbar").hidden=true;
+    document.getElementById("nav").hidden=false;
+    app.innerHTML=cardHTML(c);
+    app.querySelectorAll("[data-key]").forEach(function(i){i.value=s[i.dataset.key]||"";});
+    fillWall(); fillFilms();
+    document.getElementById("where").textContent=labelOf(c);
+    var qi=CARDS.slice(1).length; document.getElementById("count").textContent=s.pos+" / "+qi;
+    document.getElementById("bar").style.width=Math.round(100*s.pos/qi)+"%";
+    var back=document.getElementById("back"), next=document.getElementById("next");
+    back.style.display=start?"none":"block";
+    next.style.display=c.t==="done"?"none":"block";
+    next.textContent=start?(s.team?"Continue ›":"Let’s go! ›"):"Next ›";
+    next.className="next"+(start?" green":"");
+    window.scrollTo(0,0);
+  }
+  function go(d){ s.pos=Math.max(0,Math.min(CARDS.length-1,s.pos+d)); save(); renderCard(); }
+  document.getElementById("next").onclick=function(){
+    var c=CARDS[s.pos];
+    if(c.t==="team" && !s.team.trim()){ alert("Please give your team a name first!"); return; }
+    go(1);
+  };
+  document.getElementById("back").onclick=function(){ go(-1); };
 
-  // Round 2
-  var wl=document.getElementById("wall-list");
-  WALL.forEach(function(w){
-    var row=h("div",{"class":"row"});
-    row.appendChild(h("span",{"class":"label"},esc(w)));
-    var g=h("span",{"class":"grp answer-only"});
-    [1,2,3,4].forEach(function(n){ var b=h("button",{"class":"g"+n},n); b.dataset.word=w; b.dataset.g=n; g.appendChild(b); });
-    row.appendChild(g); wl.appendChild(row);
-  });
+  // ---------- checking mode: everything on one page ----------
+  function n(a){var c=0; for(var i=0;i<a.length;i++) if(a[i]) c++; return c;}
+  function chk(path,i,on){return '<button class="chk'+(on?' on':'')+'" data-path="'+path+'" data-idx="'+i+'" aria-label="Correct">✓</button>';}
+  function ans(v){return v?'<span class="ans">'+esc(v)+'</span>':'<span class="ans none">no answer</span>';}
+  function renderCheck(){
+    document.getElementById("top").hidden=true; document.getElementById("nav").hidden=true; document.getElementById("lockbar").hidden=false;
+    var c=s.chk, p1=n(c.r1), gw=n(c.wall), p2=gw+(gw===4?1:0), fw=n(c.film), p3=fw+(fw===10?1:0), p4=n(c.r4), pb=c.bonus?1:0, tot=p1+p2+p3+p4+pb;
+    var h='<div class="card"><div class="round">Checking</div><h2>Team “'+esc(s.team||"?")+'”</h2>'+
+      '<p class="hint">Checkers: while the host shows the solutions, tap ✓ next to every correct answer. The points add up by themselves.</p>'+
+      '<label class="field">Checked by team</label><input type="text" data-key="checkedBy" placeholder="Your team name, checkers"></div>';
+    h+='<div class="card"><div class="round">Bonus · coolest team name</div><div class="row"><span class="label">This team was named the most</span>'+
+       '<button class="chk'+(c.bonus?' on':'')+'" data-bonus="1">✓</button></div><p class="hint" style="margin:6px 0 0">Their own vote: '+ans(s.coolest)+'</p></div>';
+    h+='<div class="card"><div class="round">Round 1 · IKEA or IDEA?</div>'+R1.map(function(w,i){return '<div class="row"><span class="num">#'+(i+1)+'</span><span class="label">'+esc(w)+'</span>'+ans(s.r1[i])+chk("r1",i,c.r1[i])+'</div>';}).join("")+
+       '<div class="score">Round 1: '+p1+' / 10</div></div>';
+    h+='<div class="card"><div class="round">Round 2 · Mix & Match</div>';
+    for(var g=1;g<=4;g++){var ws=WALL.filter(function(w){return s.wall[w]===g;});
+      h+='<div class="row"><span class="label"><span style="color:var(--g'+g+')">Group '+g+'</span>'+(s.wallNames[g-1]?' · <i>'+esc(s.wallNames[g-1])+'</i>':'')+
+         '<br><span style="font-weight:normal;font-size:15px">'+(ws.map(esc).join(", ")||"<i>empty</i>")+'</span></span>'+chk("wall",g-1,c.wall[g-1])+'</div>';}
+    h+='<div class="score">Round 2: '+p2+' / 5'+(gw===4?' (incl. bonus)':'')+'</div></div>';
+    h+='<div class="card"><div class="round">Round 3 · Popcorn Panic</div>'+ORD.map(function(o,i){var v=s.film[i]; var f=FILMS.filter(function(x){return x[0]===v;})[0];
+         return '<div class="row"><span class="num">'+o+'</span><span class="label">'+(f?esc(f[0]+" · "+f[1]):'<span class="ans none">no answer</span>')+'</span>'+chk("film",i,c.film[i])+'</div>';}).join("")+
+       '<div class="score">Round 3: '+p3+' / 11'+(fw===10?' (incl. bonus)':'')+'</div></div>';
+    h+='<div class="card"><div class="round">Round 4 · Hej & Moin!</div>'+R4.map(function(q,i){var v=s.r4[i]; var t=v?v+" · "+q[1]["ABC".indexOf(v)]:"";
+         return '<div class="row"><span class="num">#'+(13+i)+'</span><span class="label">'+ans(t)+'</span>'+chk("r4",i,c.r4[i])+'</div>';}).join("")+
+       '<div class="score">Round 4: '+p4+' / 5</div></div>';
+    h+='<div class="card summary"><div class="round">Total</div>'+
+       [["Bonus: coolest team name",pb,1],["Round 1 · IKEA or IDEA?",p1,10],["Round 2 · Mix & Match",p2,5],["Round 3 · Popcorn Panic",p3,11],["Round 4 · Hej & Moin!",p4,5]]
+       .map(function(r){return '<div class="row"><span class="label" style="font-weight:normal">'+esc(r[0])+'</span><span>'+r[1]+' / '+r[2]+'</span></div>';}).join("")+
+       '<div class="row grand"><span class="label">TOTAL</span><span>'+tot+' / 32</span></div>'+
+       '<div class="row"><span class="label" style="font-weight:normal">Tiebreaker guesses<br><small>Vänern islands · Eurovision wins</small></span><span>'+esc(s.tb1||"–")+' · '+esc(s.tb2||"–")+'</span></div>'+
+       '<button class="big secondary" id="unlock">Unlock answers (answering team only)</button></div>';
+    var y=window.scrollY; app.innerHTML=h; window.scrollTo(0,y);
+    app.querySelectorAll("[data-key]").forEach(function(i){i.value=s[i.dataset.key]||"";});
+  }
+  function render(){ if(s.locked) renderCheck(); else renderCard(); }
 
-  // Round 3
-  var fk=document.getElementById("film-key");
-  FILMS.forEach(function(f){ fk.appendChild(h("li",null,"<b>"+f[0]+"</b> "+esc(f[1]))); });
-  var fl=document.getElementById("film-list");
-  ORD.forEach(function(o,i){
-    var row=h("div",{"class":"row"});
-    row.appendChild(h("span",{"class":"num"},o));
-    var sel=h("select",{"class":"answer-only","aria-label":o+" film"});
-    sel.appendChild(h("option",{value:""},"Choose a film…"));
-    FILMS.forEach(function(f){ sel.appendChild(h("option",{value:f[0]},f[0]+" · "+esc(f[1]))); });
-    sel.dataset.film=i;
-    var wrap=h("span",{"class":"label"}); wrap.appendChild(sel);
-    row.appendChild(wrap); row.appendChild(chkBtn("film",i)); fl.appendChild(row);
-  });
-
-  // Round 4
-  var r4=document.getElementById("r4-list");
-  R4.forEach(function(q,i){
-    var row=h("div",{"class":"row"});
-    row.appendChild(h("span",{"class":"num"},"#"+(13+i)));
-    row.appendChild(h("span",{"class":"label"},esc(q[0])+"<small>"+esc(q[1])+"</small>"));
-    row.appendChild(chkBtn("r4",i));
-    var o=h("span",{"class":"opts answer-only"});
-    ["A","B","C"].forEach(function(L,k){ var b=h("button",{"class":"opt"},"<b>"+L+"</b>"+esc(q[2][k])); b.dataset.r4=i; b.dataset.v=L; o.appendChild(b); });
-    row.appendChild(o); r4.appendChild(row);
-  });
-
-  // events
-  document.addEventListener("click", function(e){
+  // ---------- events ----------
+  app.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b) return;
-    if(b.dataset.r1!=null && !s.locked){ var i=b.dataset.r1; s.r1[i]= s.r1[i]===b.dataset.v ? "" : b.dataset.v; save(); render(); }
-    else if(b.dataset.r4!=null && !s.locked){ var j=b.dataset.r4; s.r4[j]= s.r4[j]===b.dataset.v ? "" : b.dataset.v; save(); render(); }
-    else if(b.dataset.word && !s.locked){ var w=b.dataset.word, g=+b.dataset.g; s.wall[w]= s.wall[w]===g ? 0 : g; save(); render(); }
-    else if(b.classList.contains("chk") && s.locked){
-      if(b.dataset.chk==="bonus"){ s.chk.bonus=!s.chk.bonus; }
-      else { var p=b.dataset.path, k=+b.dataset.idx; s.chk[p][k]=!s.chk[p][k]; }
-      save(); render();
-    }
+    if(b.dataset.r1!=null){ s.r1[b.dataset.r1]=b.dataset.v; save(); renderCard(); setTimeout(function(){ if(CARDS[s.pos].t==="r1"&&!s.locked) go(1); },350); }
+    else if(b.dataset.r4!=null){ s.r4[b.dataset.r4]=b.dataset.v; save(); renderCard(); }
+    else if(b.dataset.word){ var w=b.dataset.word,g=+b.dataset.g; s.wall[w]=s.wall[w]===g?0:g; save(); fillWall(); }
+    else if(b.dataset.path){ var a=s.chk[b.dataset.path]; a[+b.dataset.idx]=!a[+b.dataset.idx]; save(); renderCheck(); }
+    else if(b.dataset.bonus){ s.chk.bonus=!s.chk.bonus; save(); renderCheck(); }
+    else if(b.id==="lock"){ if(!s.team){alert("Please give your team a name first!"); s.pos=1; renderCard(); return;}
+      if(confirm("Lock your answers and give this phone to another team for checking?")){ s.locked=true; save(); window.scrollTo(0,0); render(); } }
+    else if(b.id==="unlock"){ if(confirm("Unlock the answers again? Only the answering team should do this.")){ s.locked=false; save(); render(); } }
+    else if(b.id==="reset"){ if(confirm("Delete all answers on this phone?")&&confirm("Really? This cannot be undone.")){ s=blank(); save(); render(); } }
   });
-  document.addEventListener("input", function(e){
-    var t=e.target;
-    if(t.dataset.key){ if(s.locked && t.dataset.key!=="checkedBy") return; s[t.dataset.key]=t.value; save(); }
-    if(t.dataset.gname!=null){ if(s.locked) return; s.wallNames[+t.dataset.gname]=t.value; save(); }
+  app.addEventListener("input",function(e){ var t=e.target;
+    if(t.dataset.key){ s[t.dataset.key]=t.value; save(); }
+    if(t.dataset.gname!=null){ s.wallNames[+t.dataset.gname]=t.value; save(); }
   });
-  document.addEventListener("change", function(e){
-    var t=e.target; if(t.dataset.film!=null && !s.locked){ s.film[+t.dataset.film]=t.value; save(); render(); }
-  });
-  document.getElementById("lock-btn").onclick=function(){
-    if(!s.team){ alert("Please write your team name at the top first."); location.hash="#team"; return; }
-    if(confirm("Lock your answers and hand this phone to another team for checking?")){ s.locked=true; save(); render(); location.hash="#check"; }
-  };
-  document.getElementById("unlock-btn").onclick=function(){
-    if(confirm("Unlock the answers again? Only the answering team should do this.")){ s.locked=false; save(); render(); }
-  };
-  document.getElementById("reset-btn").onclick=function(){
-    if(confirm("Delete all answers on this phone and start a new sheet?") && confirm("Really? This cannot be undone.")){
-      s=blank(); save(); render(); window.scrollTo(0,0);
-    }
-  };
-
-  function n(a){ var c=0; for(var i=0;i<a.length;i++) if(a[i]) c++; return c; }
-  function render(){
-    document.body.classList.toggle("locked", !!s.locked);
-    document.querySelectorAll("[data-key]").forEach(function(inp){
-      if(document.activeElement!==inp) inp.value = s[inp.dataset.key]||"";
-      inp.disabled = s.locked && inp.dataset.key!=="checkedBy";
-    });
-    document.querySelectorAll("button[data-r1]").forEach(function(b){ b.classList.toggle("on", s.r1[b.dataset.r1]===b.dataset.v); });
-    document.querySelectorAll("button[data-r4]").forEach(function(b){ b.classList.toggle("on", s.r4[b.dataset.r4]===b.dataset.v); });
-    document.querySelectorAll("button[data-word]").forEach(function(b){ b.classList.toggle("on", s.wall[b.dataset.word]===+b.dataset.g); });
-    // groups overview
-    var gs=document.getElementById("groups"); gs.innerHTML="";
-    for(var g=1; g<=4; g++){
-      var words=WALL.filter(function(w){return s.wall[w]===g;});
-      var box=h("div",{"class":"gbox"+(words.length===4?" full":""),style:"background:var(--g"+g+")"});
-      box.appendChild(h("b",null,"Group "+g+" · "+words.length+"/4"));
-      box.appendChild(h("div",null,words.map(esc).join(", ")||"…"));
-      var inp=h("input",{type:"text",placeholder:"Category (for fun)","class":"answer-only"}); inp.dataset.gname=g-1;
-      inp.value=s.wallNames[g-1]||""; inp.disabled=!!s.locked; box.appendChild(inp);
-      var c=h("div",{style:"margin-top:6px;display:flex;align-items:center;gap:8px"});
-      var cb=chkBtn("wall",g-1); c.appendChild(cb); c.appendChild(h("span",{"class":"chklabel",style:"display:none"},"correct group"));
-      box.appendChild(c); gs.appendChild(box);
-    }
-    // films
-    var used={}; s.film.forEach(function(v){ if(v) used[v]=(used[v]||0)+1; });
-    var dup=false;
-    document.querySelectorAll("select[data-film]").forEach(function(sel){
-      var v=s.film[+sel.dataset.film]||""; if(document.activeElement!==sel) sel.value=v;
-      sel.disabled=!!s.locked; var d=v && used[v]>1; sel.classList.toggle("dup", !!d); if(d) dup=true;
-    });
-    document.getElementById("film-warn").textContent = dup ? "A film is used twice!" : "";
-    // check buttons
-    document.querySelectorAll(".chk").forEach(function(b){
-      var on = b.dataset.chk==="bonus" ? s.chk.bonus : !!(s.chk[b.dataset.path]||[])[+b.dataset.idx];
-      b.classList.toggle("on", on);
-    });
-    document.querySelectorAll(".chklabel").forEach(function(x){ x.style.display = s.locked ? "inline" : "none"; });
-    // scores
-    var p1=n(s.chk.r1), gw=n(s.chk.wall), p2=gw+(gw===4?1:0), fw=n(s.chk.film), p3=fw+(fw===10?1:0), p4=n(s.chk.r4), pb=s.chk.bonus?1:0;
-    document.getElementById("r1-score").textContent="Round 1: "+p1+" / 10";
-    document.getElementById("r2-score").textContent="Round 2: "+p2+" / 5"+(gw===4?" (incl. bonus)":"");
-    document.getElementById("r3-score").textContent="Round 3: "+p3+" / 11"+(fw===10?" (incl. bonus)":"");
-    document.getElementById("r4-score").textContent="Round 4: "+p4+" / 5";
-    var tot=p1+p2+p3+p4+pb;
-    var t=document.getElementById("totals");
-    t.innerHTML = [["Bonus: coolest team name",pb,1],["Round 1 · IKEA or IDEA?",p1,10],["Round 2 · Mix & Match",p2,5],
-                   ["Round 3 · Popcorn Panic",p3,11],["Round 4 · Hej & Moin!",p4,5]]
-      .map(function(r){ return '<div class="row"><span class="label" style="font-weight:normal">'+esc(r[0])+'</span><span class="val">'+r[1]+' / '+r[2]+'</span></div>'; }).join("")
-      + '<div class="row grand"><span class="label">TOTAL · '+esc(s.team||"Team")+'</span><span class="val">'+tot+' / 32</span></div>'
-      + (s.tb1||s.tb2 ? '<div class="row"><span class="label" style="font-weight:normal">Tiebreaker guesses</span><span class="val">'+esc(s.tb1||"–")+' · '+esc(s.tb2||"–")+'</span></div>' : "");
-    document.getElementById("checker-area").style.display = s.locked ? "block" : "none";
-    document.getElementById("lock-btn").style.display = s.locked ? "none" : "block";
-    document.getElementById("check-hint").textContent = s.locked
-      ? "Answers of team “"+(s.team||"?")+"” are locked. Checkers: go through every round and tap ✓ for each correct answer."
-      : "When the host says “It's time to face the truth”: tap the green button and hand this phone to another team.";
-  }
+  app.addEventListener("change",function(e){ var t=e.target; if(t.dataset.film!=null){ s.film[+t.dataset.film]=t.value; save(); fillFilms(); } });
   render();
 })();
 </script>
