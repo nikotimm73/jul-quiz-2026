@@ -152,7 +152,17 @@
 
   function blank(){return {pos:0,team:"",coolest:"",r1:{},wall:{},wallNames:["","","",""],film:["","","","","","","","","",""],
     r4:{},tb1:"",tb2:"",checkedBy:"",locked:false,chk:{bonus:false,r1:[],wall:[],film:[],r4:[]}};}
-  var s; try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!s||!s.chk) s=blank();
+  function sanitize(v){
+    var b=blank(); if(!v||typeof v!=="object") return b;
+    for(var k in b){ if(v[k]==null || typeof v[k]!==typeof b[k] || Array.isArray(v[k])!==Array.isArray(b[k])) v[k]=b[k]; }
+    if(!v.chk||typeof v.chk!=="object") v.chk=b.chk;
+    ["r1","wall","film","r4"].forEach(function(k){ if(!Array.isArray(v.chk[k])) v.chk[k]=[]; });
+    if(v.film.length!==10) v.film=b.film;
+    if(v.wallNames.length!==4) v.wallNames=b.wallNames;
+    var p=parseInt(v.pos,10); v.pos=isNaN(p)?0:Math.max(0,Math.min(CARDS.length-1,p));
+    return v;
+  }
+  var s; try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){} s=sanitize(s);
   var tmr; function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
     var el=document.getElementById("saved"); el.classList.add("show"); clearTimeout(tmr); tmr=setTimeout(function(){el.classList.remove("show");},800);}
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -321,7 +331,14 @@
   var THEME={0:["#C00000","#8f0000"],1:["#0058A3","#003f75"],2:["#0B7A3E","#07572c"],3:["#002060","#001338"],4:["#D9480F","#a3350a"],tie:["#8E00C2","#62008a"]};
   function theme(k){ var c=THEME[k]||THEME[0], st=document.documentElement.style; st.setProperty("--bg",c[0]); st.setProperty("--bgdark",c[1]); st.setProperty("--accent",c[0]);
     var m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute("content",c[0]); }
-  function render(){ if(s.locked) renderCheck(); else renderCard(); }
+  function render(){
+    try{ if(s.locked) renderCheck(); else renderCard(); }
+    catch(err){
+      try{ s.locked=false; s.pos=0; save(); renderCard(); }
+      catch(e2){ document.getElementById("nav").hidden=true;
+        app.innerHTML='<div class="card"><h2>Oops! 🙈</h2><p>Something went wrong on this phone.</p><button class="big" id="reset">Start a new sheet</button></div>'; }
+    }
+  }
 
   // ---------- events ----------
   app.addEventListener("click",function(e){
