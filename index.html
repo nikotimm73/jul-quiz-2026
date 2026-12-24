@@ -147,7 +147,7 @@
   R1.forEach(function(w,i){CARDS.push({t:"r1",i:i});});
   CARDS.push({t:"intro",r:2},{t:"wall"},{t:"intro",r:3},{t:"film"},{t:"intro",r:4});
   R4.forEach(function(q,i){CARDS.push({t:"r4",i:i});});
-  CARDS.push({t:"tie"},{t:"done"});
+  CARDS.push({t:"done"});
   var ROUNDNAME={1:"Round 1 · IKEA or IDEA?",2:"Round 2 · Mix & Match",3:"Round 3 · Popcorn Panic",4:"Round 4 · Hej & Moin!"};
 
   function blank(){return {pos:0,team:"",coolest:"",r1:{},wall:{},wallNames:["","","",""],film:["","","","","","","","","",""],
@@ -308,8 +308,13 @@
        [["Bonus: coolest team name",pb,1],["Round 1 · IKEA or IDEA?",p1,10],["Round 2 · Mix & Match",p2,5],["Round 3 · Popcorn Panic",p3,11],["Round 4 · Hej & Moin!",p4,5]]
        .map(function(r){return '<div class="row"><span class="label" style="font-weight:normal">'+esc(r[0])+'</span><span>'+r[1]+' / '+r[2]+'</span></div>';}).join("")+
        '<div class="row grand"><span class="label">TOTAL</span><span>'+tot+' / 32</span></div>'+
-       '<div class="row"><span class="label" style="font-weight:normal">Tiebreaker guesses<br><small>Vänern islands · Eurovision wins</small></span><span>'+esc(s.tb1||"–")+' · '+esc(s.tb2||"–")+'</span></div>'+
        '<button class="big secondary" id="unlock">Unlock answers (answering team only)</button></div>';
+    h+='<div class="card" style="border-top:6px solid #8E00C2"><div class="round" style="color:#8E00C2">Encore · Tiebreaker 🎯</div>'+
+       '<h2>Only if the host asks!</h2><p class="hint">It’s a tie? Then the tied teams get their phone back and guess. Closest guess wins!</p>'+
+       '<label class="field">How many islands are there in Lake Vänern?</label><p class="hint" style="margin:-2px 0 6px">Every tiny rock and skerry counts.</p>'+
+       '<input type="number" inputmode="numeric" data-key="tb1" placeholder="Your guess">'+
+       '<label class="field">Still a tie? How many times has Sweden won the Eurovision Song Contest?</label>'+
+       '<input type="number" inputmode="numeric" data-key="tb2" placeholder="Your guess"></div>';
     var y=window.scrollY; app.innerHTML=h; window.scrollTo(0,y);
     app.querySelectorAll("[data-key]").forEach(function(i){i.value=s[i.dataset.key]||"";});
   }
